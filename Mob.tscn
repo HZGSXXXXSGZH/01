@@ -1,0 +1,65 @@
+[gd_scene load_steps=10 format=3 uid="uid://c8l0n6scpnsvk"]
+
+[ext_resource type="Script" uid="uid://6w468h6q5iew" path="res://Mob.gd" id="1_wpg5f"]
+[ext_resource type="Texture2D" uid="uid://dhjwhk1vfbig2" path="res://Role_Monster01/enemySwimming_1.png" id="2_5bhu7"]
+[ext_resource type="Texture2D" uid="uid://370nnamc31pt" path="res://Role_Monster01/enemyWalking_1.png" id="2_ejbti"]
+[ext_resource type="Texture2D" uid="uid://ct27t0gtltjb8" path="res://Role_Monster01/enemyWalking_2.png" id="3_ch7wj"]
+[ext_resource type="Texture2D" uid="uid://drtowjgvy6ohb" path="res://Role_Monster01/enemySwimming_2.png" id="3_ejbti"]
+[ext_resource type="Texture2D" uid="uid://d12rbvy6bq41y" path="res://Role_Monster01/enemyFlyingAlt_1.png" id="4_ch7wj"]
+[ext_resource type="Texture2D" uid="uid://qtgklwp2nda2" path="res://Role_Monster01/enemyFlyingAlt_2.png" id="5_x4v8o"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l1n7p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ejbti")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ch7wj")
+}],
+"loop": true,
+"name": &"Role_Monster01_01",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_5bhu7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ejbti")
+}],
+"loop": true,
+"name": &"Role_Monster01_02",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ch7wj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_x4v8o")
+}],
+"loop": true,
+"name": &"Role_Monster01_03",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wltir"]
+radius = 80.0
+height = 160.0
+
+[node name="Mob" type="RigidBody2D"]
+collision_mask = 0
+gravity_scale = 0.0
+script = ExtResource("1_wpg5f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_l1n7p")
+animation = &"Role_Monster01_01"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_wltir")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]

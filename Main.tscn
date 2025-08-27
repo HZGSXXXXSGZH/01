@@ -1,0 +1,53 @@
+[gd_scene load_steps=8 format=3 uid="uid://c663potlkrnfy"]
+
+[ext_resource type="Script" uid="uid://q5bq4uldkfml" path="res://Main.gd" id="1_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://bvyh6mfd23654" path="res://Player.tscn" id="2_r0du0"]
+[ext_resource type="Script" uid="uid://b1a3b34hrt6wx" path="res://HUD.gd" id="3_r0du0"]
+[ext_resource type="AudioStream" uid="uid://dgxmww8fv43hs" path="res://Music_Background01/House In a Forest Loop.ogg" id="4_fos0i"]
+[ext_resource type="AudioStream" uid="uid://b40lsqup1k0p4" path="res://Music_Background01/gameover.wav" id="5_3dxm6"]
+
+[sub_resource type="PackedScene" id="PackedScene_uu6xs"]
+
+[sub_resource type="Curve2D" id="Curve2D_sy5k4"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 480, 720)
+}
+point_count = 3
+
+[node name="Main" type="Node"]
+script = ExtResource("1_uu6xs")
+mob_scene = SubResource("PackedScene_uu6xs")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.219608, 0.372549, 0.380392, 1)
+
+[node name="Player" parent="." instance=ExtResource("2_r0du0")]
+
+[node name="MobTimer" type="Timer" parent="."]
+wait_time = 0.5
+
+[node name="ScoreTimer" type="Timer" parent="."]
+
+[node name="StartTimer" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="StartPosition" type="Marker2D" parent="."]
+
+[node name="MobPath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_sy5k4")
+
+[node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath"]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("3_r0du0")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_fos0i")
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_3dxm6")

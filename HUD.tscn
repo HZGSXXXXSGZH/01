@@ -1,0 +1,46 @@
+[gd_scene load_steps=2 format=3 uid="uid://j4r5eo26sdme"]
+
+[ext_resource type="Script" uid="uid://b1a3b34hrt6wx" path="res://HUD.gd" id="1_k5de2"]
+
+[node name="HUD" type="CanvasLayer" groups=["mobs"]]
+script = ExtResource("1_k5de2")
+
+[node name="ScoreLabel" type="Label" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 83.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 60
+text = "0"
+
+[node name="MessageLabel" type="Label" parent="."]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -84.5
+offset_bottom = 84.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 60
+text = "Dodge the
+Creeps"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -90.0
+offset_top = -200.0
+offset_right = 90.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 60
+text = "Start"
+
+[node name="MessageTimer" type="Timer" parent="."]
+one_shot = true

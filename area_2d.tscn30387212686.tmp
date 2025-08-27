@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3 uid="uid://bvyh6mfd23654"]
+
+[ext_resource type="Texture2D" uid="uid://eis0oxuv5o2b" path="res://Role_Protagonist01/playerGrey_walk1.png" id="1_dl81w"]
+[ext_resource type="Texture2D" uid="uid://b6lcjqivjpaj3" path="res://Role_Protagonist01/playerGrey_walk2.png" id="2_5rgpn"]
+[ext_resource type="Script" uid="uid://c0xlp8eaoeobp" path="res://area_2d.gd" id="3_5rgpn"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dl81w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dl81w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_5rgpn")
+}],
+"loop": true,
+"name": &"Role_Protagonist01",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dl81w"]
+radius = 54.0
+height = 140.0
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("3_5rgpn")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_dl81w")
+animation = &"Role_Protagonist01"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_dl81w")

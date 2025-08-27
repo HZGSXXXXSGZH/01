@@ -1,0 +1,74 @@
+[gd_scene load_steps=13 format=3 uid="uid://bvyh6mfd23654"]
+
+[ext_resource type="Texture2D" uid="uid://eis0oxuv5o2b" path="res://Role_Protagonist01/playerGrey_walk1.png" id="1_dl81w"]
+[ext_resource type="Texture2D" uid="uid://b6lcjqivjpaj3" path="res://Role_Protagonist01/playerGrey_walk2.png" id="2_5rgpn"]
+[ext_resource type="Script" uid="uid://c0xlp8eaoeobp" path="res://Player.gd" id="3_5rgpn"]
+[ext_resource type="Texture2D" uid="uid://bb1inpklrj2nq" path="res://Role_Protagonist01/playerGrey_up1.png" id="4_cxr5p"]
+[ext_resource type="Texture2D" uid="uid://cm6xau6pgdvf6" path="res://Role_Protagonist01/playerGrey_up2.png" id="5_tdg3f"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dl81w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dl81w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_5rgpn")
+}],
+"loop": true,
+"name": &"Role_Protagonist01_01",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_cxr5p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_tdg3f")
+}],
+"loop": true,
+"name": &"Role_Protagonist01_02",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dl81w"]
+radius = 54.0
+height = 140.0
+
+[sub_resource type="Gradient" id="Gradient_cxr5p"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_tdg3f"]
+gradient = SubResource("Gradient_cxr5p")
+
+[sub_resource type="Curve" id="Curve_dtqjt"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_5ncpa"]
+curve = SubResource("Curve_dtqjt")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wi0c6"]
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_5ncpa")
+color_ramp = SubResource("GradientTexture1D_tdg3f")
+
+[node name="Player" type="Area2D"]
+z_index = 10
+script = ExtResource("3_5rgpn")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_dl81w")
+animation = &"Role_Protagonist01_01"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_dl81w")
+
+[node name="Trail" type="GPUParticles2D" parent="."]
+z_index = -1
+amount = 10
+speed_scale = 2.0
+process_material = SubResource("ParticleProcessMaterial_wi0c6")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
